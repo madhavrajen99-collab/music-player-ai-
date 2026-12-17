@@ -1,0 +1,223 @@
+:root {
+  --bg: #0c0d12;
+  --panel: #15171f;
+  --line: #262833;
+  --text: #f4f5f8;
+  --muted: #9aa0b4;
+  --accent: #7c6cff;
+  --accent-2: #3dd6c6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, #2a2158 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100%;
+}
+
+.sidebar {
+  background: rgba(21, 23, 31, 0.92);
+  border-right: 1px solid var(--line);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.brand p,
+.label,
+.playlist-meta,
+#artist {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.add-btn {
+  display: block;
+  text-align: center;
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-btn:hover {
+  filter: brightness(1.08);
+}
+
+.playlist-meta {
+  display: flex;
+  justify-content: space-between;
+}
+
+#clearBtn {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.playlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  flex: 1;
+}
+
+.playlist li {
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.playlist li:hover,
+.playlist li.active {
+  background: #1e2130;
+}
+
+.playlist li.active {
+  color: var(--accent-2);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 24px;
+  gap: 36px;
+}
+
+.stage.dragover {
+  outline: 2px dashed var(--accent);
+  outline-offset: -16px;
+}
+
+.cover-wrap {
+  text-align: center;
+}
+
+.cover {
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 20px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 72px;
+  background: linear-gradient(160deg, #3a2d7a, #1a2d4a);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.now-playing h2 {
+  margin: 6px 0 4px;
+  font-size: 28px;
+}
+
+.controls {
+  width: min(560px, 100%);
+}
+
+.progress-row,
+.volume-row,
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-row,
+.volume-row {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.buttons {
+  justify-content: center;
+  margin: 18px 0;
+}
+
+button {
+  background: #222534;
+  color: var(--text);
+  border: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button.play {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--accent), #4e8dff);
+  font-size: 22px;
+}
+
+button.on {
+  color: var(--accent-2);
+}
+
+.volume-row {
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+@media (max-width: 800px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    max-height: 42vh;
+  }
+
+  .cover {
+    width: 180px;
+    height: 180px;
+  }
+}

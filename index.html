@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD — Music Player</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <header class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <div>
+          <h1>MD</h1>
+            <p>Local music player by MD Madhav </p>
+          </div>    
+        </header>
+
+        <label class="add-btn">
+          <input id="fileInput" type="file" accept="audio/*" multiple hidden />
+          Add tracks
+        </label>
+
+        <div class="playlist-meta">
+          <span id="trackCount">0 tracks</span>
+          <button id="clearBtn" type="button">Clear</button>
+        </div>
+
+        <ul id="playlist" class="playlist"></ul>
+      </aside>
+
+      <main class="stage" id="dropZone">
+        <section class="cover-wrap">
+          <div id="cover" class="cover">♪</div>
+          <div class="now-playing">
+            <p class="label">Now playing</p>
+            <h2 id="title">Drop audio files to start</h2>
+            <p id="artist">MP3, WAV, OGG, M4A</p>
+          </div>
+        </section>
+
+        <section class="controls">
+          <div class="progress-row">
+            <span id="currentTime">0:00</span>
+            <input id="seek" type="range" min="0" max="1000" value="0" />
+            <span id="duration">0:00</span>
+          </div>
+
+          <div class = "buttons">
+            <button id="shuffleBtn" type="button" title="Shuffle">⇄</button>
+            <button id="prevBtn" type="button" title="Previous">⏮</button>
+            <button id="playBtn" class="play" type="button" title="Play">▶</button>
+            <button id="nextBtn" type="button" title="Next">⏭</button>
+            <button id="repeatBtn" type="button" title="Repeat">🔁</button>
+          </div>
+
+          <div class="volume-row">
+            <span>🔊</span>
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" />
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <audio id="audio"></audio>
+    <script src="app.js"></script>
+  </body>
+</html>
